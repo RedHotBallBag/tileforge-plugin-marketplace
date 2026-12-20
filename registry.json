@@ -21,5 +21,31 @@
       "playtest"
     ],
     "featured": true
+  },
+  {
+    "id": "piano-4track-studio",
+    "name": "GUI Piano & 4-Track Recorder",
+    "version": "1.0.0",
+    "description": "Playable 2-octave GUI piano (mouse + computer keyboard) with a 4-track step & live quantized recorder (Lead, Harmony, Bass, Drums), metronome, mute/solo/wave controls, WAV export, and direct Audio Engine hook integration into TileForge Studio's Music Library.",
+    "author": "TileForge Team",
+    "capabilities": [
+      "panel",
+      "menu",
+      "playtest"
+    ],
+    "repoUrl": "https://github.com/RedHotBallBag/tileforge-plugin-marketplace",
+    "homepage": "https://redhotballbag.github.io/tileforge-plugin-marketplace/",
+    "downloadUrl": "https://redhotballbag.github.io/tileforge-plugin-marketplace/downloads/piano-4track-studio-1.0.0.zip",
+    "sha256": "9d58d3ec430acb43568bc98d09be93a9b0562f02a8a37f6c003d8d9c8bcaa141",
+    "permissions": [],
+    "tags": [
+      "audio",
+      "piano",
+      "music",
+      "recorder",
+      "4-track",
+      "synth"
+    ],
+    "featured": true
   }
 ]
