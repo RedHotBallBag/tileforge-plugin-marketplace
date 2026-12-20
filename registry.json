@@ -1,0 +1,25 @@
+[
+  {
+    "id": "platformer-powerups",
+    "name": "Platformer Powerups & Wearables",
+    "version": "1.0.0",
+    "description": "Adds 7 equippable platformer powerups and wearables (Jetpack, Rocket Boots, Spring Shoes, Feather Cape, Magnet Ring, Shield Bubble, Titan Boots) with 4 body slots, custom 16x16 sprites, HUD fuel & shield indicators, and per-item tuning settings.",
+    "author": "TileForge Team",
+    "capabilities": [
+      "playtest"
+    ],
+    "repoUrl": "https://github.com/RedHotBallBag/tileforge-plugin-marketplace",
+    "homepage": "https://redhotballbag.github.io/tileforge-plugin-marketplace/",
+    "downloadUrl": "https://redhotballbag.github.io/tileforge-plugin-marketplace/downloads/platformer-powerups-1.0.0.zip",
+    "sha256": "49da9f6f5df602c6e7d9c0851948359a7ac061bfe665919377088b6cd1ce1c2c",
+    "permissions": [],
+    "tags": [
+      "platformer",
+      "powerups",
+      "wearables",
+      "jetpack",
+      "playtest"
+    ],
+    "featured": true
+  }
+]
