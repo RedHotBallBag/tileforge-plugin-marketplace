@@ -5,264 +5,190 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none';" />
   <title>TileForge Studio — Plugin Marketplace</title>
-  <meta name="description" content="Official SHA-256 verified Plugin Marketplace for TileForge Studio." />
+  <meta name="description" content="Plugins for TileForge Studio: powerups, instruments and tools, each with a SHA-256 checksum and listed permissions." />
   <style>
     :root {
-      --bg: #0b0e16;
-      --elev: #121724;
-      --card: #161d2e;
-      --code: #090c13;
-      --border: #25304a;
-      --soft: #1c2438;
-      --text: #e6ecf8;
-      --muted: #94a3b8;
-      --dim: #64748b;
-      --accent: #818cf8;
-      --emerald: #34d399;
-      --amber: #f59e0b;
-      --rose: #fb7185;
-      --cyan: #22d3ee;
-      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: "JetBrains Mono", Consolas, monospace;
+      --bg: #090b14; --panel: #111628; --panel-2: #171d33; --line: #27304f; --text: #eef2ff; --muted: #a3aecb;
+      --accent: #8b7cff; --gold: #ffc247; --mint: #4ee3a8; --sky: #4cc9f0; --rose: #ff7a9c;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", Consolas, monospace;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      font-size: 15px;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      height: 60px;
-      background: rgba(11, 14, 22, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 24px;
-      gap: 16px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #fff; }
-    .badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(52, 211, 153, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: var(--emerald);
-    }
-    .nav-links { display: flex; gap: 18px; font-size: 13px; }
-    .nav-links a { color: var(--muted); }
-    .nav-links a:hover { color: #fff; text-decoration: none; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 var(--sans); }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .wrap { width: min(1120px, 100% - 40px); margin: 0 auto; }
 
-    .container { max-width: 1100px; margin: 0 auto; padding: 34px 24px 80px; }
-    .hero {
-      padding: 28px 30px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(52, 211, 153, 0.08));
-      border: 1px solid rgba(129, 140, 248, 0.35);
-      margin-bottom: 26px;
-    }
-    .hero h1 { margin: 0 0 8px; font-size: 28px; color: #fff; }
-    .hero p { margin: 0 0 16px; color: #cbd5e1; max-width: 720px; }
-    .registry-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 9px;
-      background: var(--code);
-      border: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: #c7d2fe;
-    }
-    .registry-bar span { word-break: break-all; flex: 1; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 7px;
-      font-size: 12.5px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: #1e273c;
-      color: #fff;
-      cursor: pointer;
-    }
-    .btn:hover { border-color: var(--accent); text-decoration: none; }
-    .btn.primary {
-      background: #4f46e5;
-      border-color: #6366f1;
-    }
-    .btn.primary:hover { background: #6366f1; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(9, 11, 20, .86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; text-decoration: none; }
+    .logo { display: grid; grid-template-columns: repeat(2, 11px); gap: 3px; }
+    .logo i { width: 11px; height: 11px; border-radius: 2px; }
+    nav { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
+    nav a { text-decoration: none; white-space: nowrap; }
+    nav a:hover { color: var(--text); }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-      align-items: center;
+    .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
+      background: radial-gradient(700px 380px at 12% 0%, rgba(139, 124, 255, .32), transparent 70%),
+                  radial-gradient(560px 340px at 92% 30%, rgba(76, 201, 240, .2), transparent 70%); }
+    .hero::before { content: ""; position: absolute; inset: 0; opacity: .35;
+      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 32px 32px; -webkit-mask-image: linear-gradient(#000, transparent 90%); mask-image: linear-gradient(#000, transparent 90%); }
+    .hero .wrap { position: relative; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; padding: 72px 0 64px; }
+    h1 { margin: 0 0 16px; font-size: clamp(34px, 5.4vw, 58px); line-height: 1.05; letter-spacing: -.02em; }
+    h1 em { font-style: normal; background: linear-gradient(90deg, var(--gold), var(--rose), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { margin: 0 0 26px; font-size: 17px; color: var(--muted); max-width: 54ch; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 18px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font: 600 14px var(--sans); text-decoration: none; cursor: pointer; }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #0c0a1f; }
+    .btn.primary:hover { filter: brightness(1.12); }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .stage { justify-self: center; display: grid; grid-template-columns: repeat(2, 132px); gap: 16px; }
+    .stage canvas { width: 132px; height: 132px; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); image-rendering: pixelated; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
+    .stage canvas:nth-child(even) { transform: translateY(26px); }
+    @media (prefers-reduced-motion: no-preference) {
+      .stage canvas { animation: float 5s ease-in-out infinite alternate; }
+      .stage canvas:nth-child(2) { animation-delay: -1.5s; } .stage canvas:nth-child(3) { animation-delay: -3s; } .stage canvas:nth-child(4) { animation-delay: -4s; }
+      @keyframes float { to { translate: 0 -10px; } }
     }
-    .search {
-      flex: 1;
-      min-width: 240px;
-      padding: 9px 13px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--elev);
-      color: var(--text);
-      font-size: 13.5px;
-    }
-    .search:focus { outline: none; border-color: var(--accent); }
-    .count { font-size: 12.5px; color: var(--muted); font-family: var(--font-mono); }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .card-title { margin: 0; font-size: 16px; color: #fff; }
-    .card-ver { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
-    .card-author { font-size: 12px; color: var(--dim); margin-top: 2px; }
-    .card-desc { margin: 0; font-size: 13px; color: #cbd5e1; }
+    h2 { margin: 0; font-size: 24px; letter-spacing: -.01em; }
+    .section { padding: 56px 0 0; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .search { width: min(340px, 100%); min-height: 42px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; align-items: center; }
+    .chip { padding: 5px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 600 13px var(--sans); cursor: pointer; text-transform: capitalize; }
+    .chip[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+    .count { margin-left: auto; font: 12px var(--mono); color: var(--muted); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 22px; }
+    .card { display: flex; flex-direction: column; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; transition: transform .18s, border-color .18s, box-shadow .18s; }
+    .card:hover { transform: translateY(-4px); border-color: var(--hue); box-shadow: 0 22px 48px rgba(0, 0, 0, .45); }
+    .art { position: relative; height: 172px; display: grid; place-items: center; background: radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--hue) 45%, transparent), var(--panel-2) 70%); }
+    .art canvas { width: 128px; height: 128px; image-rendering: pixelated; }
+    .flag { position: absolute; top: 12px; left: 12px; padding: 3px 10px; border-radius: 999px; background: var(--gold); color: #1d1400; font: 800 11px var(--sans); text-transform: uppercase; letter-spacing: .06em; }
+    .body { display: flex; flex-direction: column; gap: 12px; flex: 1; padding: 20px; }
+    .body h3 { margin: 0; font-size: 19px; line-height: 1.3; }
+    .by { font-size: 12.5px; color: var(--muted); }
+    .desc { margin: 0; color: #c9d2ec; font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pill {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(11, 14, 22, 0.7);
-      color: #cbd5e1;
-    }
-    .pill.safe { border-color: rgba(52, 211, 153, 0.45); color: var(--emerald); }
-    .pill.warn { border-color: rgba(245, 158, 11, 0.45); color: var(--amber); }
-    .pill.verified { border-color: rgba(34, 211, 238, 0.45); color: var(--cyan); }
-    .sha-box {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      background: var(--code);
-      border: 1px solid var(--soft);
-      border-radius: 6px;
-      padding: 6px 9px;
-      word-break: break-all;
-    }
-    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .security-note {
-      margin-top: 36px;
-      padding: 18px 20px;
-      border-radius: 10px;
-      background: var(--elev);
-      border: 1px solid var(--border);
-      font-size: 13px;
-      color: #cbd5e1;
-    }
-    .security-note h2 { margin: 0 0 8px; font-size: 15px; color: #fff; }
-    .empty {
-      padding: 40px 20px;
-      text-align: center;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      color: var(--muted);
+    .pill { padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); font: 11px var(--mono); color: var(--muted); }
+    .pill.safe { color: var(--mint); border-color: color-mix(in srgb, var(--mint) 45%, transparent); }
+    .pill.warn { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
+    .body .row { margin-top: auto; }
+    .body .row .btn { flex: 1; }
+    .empty { grid-column: 1 / -1; padding: 46px 20px; text-align: center; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); }
+
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 22px; }
+    .step { padding: 22px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+    .step b { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 12px; border-radius: 9px; background: var(--accent); color: #0c0a1f; font-family: var(--mono); }
+    .step h3 { margin: 0 0 6px; font-size: 16px; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; }
+    .registry { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+    .registry code { flex: 1; min-width: 0; font: 12.5px var(--mono); color: #c7d2fe; word-break: break-all; }
+    .build { margin-top: 56px; padding: 34px; border-radius: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;
+      background: linear-gradient(120deg, rgba(139, 124, 255, .25), rgba(78, 227, 168, .12)); border: 1px solid var(--line); }
+    .build p { margin: 6px 0 0; color: var(--muted); max-width: 60ch; }
+    footer { margin-top: 56px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+
+    dialog { width: min(620px, 100% - 28px); max-height: 88vh; padding: 0; border-radius: 18px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+    dialog::backdrop { background: rgba(3, 4, 10, .75); backdrop-filter: blur(3px); }
+    dialog .art { height: 160px; }
+    dialog .body p { margin: 0; color: #c9d2ec; }
+    dialog h4 { margin: 6px 0 0; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .sha { padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font: 11.5px var(--mono); color: var(--muted); word-break: break-all; }
+    .close { position: absolute; top: 10px; right: 10px; min-height: 34px; padding: 0 12px; }
+
+    @media (max-width: 800px) {
+      .hero .wrap { grid-template-columns: 1fr; padding: 44px 0; }
+      .stage { grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; }
+      .stage canvas { width: 100%; height: auto; aspect-ratio: 1; border-radius: 14px; }
+      .stage canvas:nth-child(even) { transform: none; }
+      nav a.opt { display: none; }
+      nav { gap: 14px; }
+      .brand { font-size: 14px; white-space: nowrap; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">
-      <span>TileForge Studio Marketplace</span>
-      <span class="badge">SHA-256 Verified</span>
+    <div class="wrap">
+      <a class="brand" href="./">
+        <span class="logo" aria-hidden="true"><i style="background:#ffc247"></i><i style="background:#8b7cff"></i><i style="background:#4cc9f0"></i><i style="background:#4ee3a8"></i></span>
+        TileForge Marketplace
+      </a>
+      <nav>
+        <a class="opt" href="#plugins">Plugins</a>
+        <a href="#install">Install</a>
+        <a href="https://redhotballbag.github.io/tileforge-plugin-docs/" rel="noopener noreferrer">Dev docs</a>
+        <a class="opt" href="https://github.com/RedHotBallBag/tileforge-plugin-marketplace" rel="noopener noreferrer">GitHub</a>
+      </nav>
     </div>
-    <nav class="nav-links">
-      <a href="https://redhotballbag.github.io/tileforge-plugin-docs/" rel="noopener noreferrer">Plugin Dev Docs</a>
-      <a href="./registry.json">registry.json</a>
-      <a href="https://github.com/RedHotBallBag/tileforge-plugin-marketplace" rel="noopener noreferrer">GitHub</a>
-    </nav>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <h1>Official Plugin Marketplace</h1>
-      <p>
-        Browse and download verified plugins for <strong>TileForge Studio</strong>. Every release archive is
-        served over HTTPS with a pinned <strong>SHA-256 checksum</strong> and explicit Manifest v3 permissions.
-        Install directly inside TileForge Studio via <strong>Plugins → Marketplace</strong>, or download a
-        <code>.zip</code> below and use <strong>Plugins → Install Zip</strong>.
-      </p>
-      <div class="registry-bar">
-        <span id="registryUrlText">https://redhotballbag.github.io/tileforge-plugin-marketplace/registry.json</span>
-        <button id="copyRegistryBtn" class="btn" type="button">Copy Registry URL</button>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Give your game <em>new powers</em></h1>
+        <p class="lead">Plugins for TileForge Studio: wearables, instruments, tools and more. Each download lists the permissions it asks for and comes with a SHA-256 checksum.</p>
+        <div class="row">
+          <a class="btn primary" href="#plugins">Browse plugins</a>
+          <a class="btn" href="#install">How to install</a>
+        </div>
+      </div>
+      <div class="stage" id="stage" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="section" id="plugins">
+      <div class="toolbar">
+        <h2>Plugins</h2>
+        <input id="search" class="search" type="search" placeholder="Search by name, tag or author" aria-label="Search plugins" />
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="install">
+      <h2>Install in three steps</h2>
+      <div class="steps">
+        <div class="step"><b>1</b><h3>Open the marketplace</h3><p>In TileForge Studio choose Plugins, then Marketplace. Or download a .zip here and choose Install Zip.</p></div>
+        <div class="step"><b>2</b><h3>Check what it asks for</h3><p>New plugins are never trusted automatically. Read the listed permissions first.</p></div>
+        <div class="step"><b>3</b><h3>Trust and play</h3><p>Click Trust &amp; Enable, then press Play. You can disable or remove a plugin at any time.</p></div>
+      </div>
+      <div class="registry">
+        <code id="registryUrl">https://redhotballbag.github.io/tileforge-plugin-marketplace/registry.json</code>
+        <button class="btn" type="button" id="copyRegistry">Copy registry URL</button>
       </div>
     </section>
 
-    <div class="toolbar">
-      <input id="searchInput" class="search" type="search" placeholder="Search plugins by name, tag, author, or capability..." aria-label="Search plugins" />
-      <span id="pluginCount" class="count">Loading...</span>
-    </div>
-
-    <div id="pluginGrid" class="grid" aria-live="polite"></div>
-
-    <section class="security-note">
-      <h2>Security &amp; Verification</h2>
-      <p>
-        TileForge Studio verifies every marketplace download's <strong>SHA-256 hash</strong> against
-        <code>registry.json</code> before extracting into an isolated staging directory, rejects path traversal
-        (Zip Slip) and mismatched plugin IDs, and <strong>never auto-trusts</strong> newly installed plugins.
-        You always review declared permissions in the Plugin Manager before enabling a plugin.
-      </p>
+    <section class="build">
+      <div>
+        <h2>Make your own plugin</h2>
+        <p>New pickups, weapons, locks, menu widgets, editor tools: the developer docs have a how-to and copy-and-paste examples.</p>
+      </div>
+      <a class="btn primary" href="https://redhotballbag.github.io/tileforge-plugin-docs/#how-to" rel="noopener noreferrer">Read the how-to</a>
     </section>
+
+    <footer>TileForge Studio Plugin Marketplace. Downloads are checked against the SHA-256 in <a href="./registry.json">registry.json</a> when installed from the studio.</footer>
   </main>
 
+  <dialog id="details" aria-labelledby="detailsTitle"></dialog>
+
   <script>
-    const REGISTRY_URL = 'https://redhotballbag.github.io/tileforge-plugin-marketplace/registry.json';
-    const grid = document.getElementById('pluginGrid');
-    const countEl = document.getElementById('pluginCount');
-    const searchInput = document.getElementById('searchInput');
-    const copyRegistryBtn = document.getElementById('copyRegistryBtn');
-
-    copyRegistryBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(REGISTRY_URL);
-        copyRegistryBtn.textContent = 'Copied!';
-        setTimeout(() => (copyRegistryBtn.textContent = 'Copy Registry URL'), 1500);
-      } catch {
-        copyRegistryBtn.textContent = 'Copy Registry URL';
-      }
-    });
-
-    function isSafeHttpsUrl(value) {
-      if (typeof value !== 'string') return false;
-      try {
-        const u = new URL(value);
-        return u.protocol === 'https:';
-      } catch {
-        return false;
-      }
-    }
+    // Original 16x16 pixel icons, drawn on canvas so the page needs no image files.
+    const PALETTE = { k: '#12152a', w: '#f4f6ff', g: '#8d97b8', d: '#4a5275', r: '#ff5d73', o: '#ff9f43', y: '#ffd95a', m: '#4ee3a8', b: '#4cc9f0', p: '#8b7cff' };
+    const ICONS = {
+      jetpack: ['................', '.....kkkkkk.....', '....kwwggggk....', '...kkkkkkkkkk...', '..krrwk..krrwk..', '..krrrk..krrrk..', '..krrrkggkrrrk..', '..krrrkggkrrrk..', '..krrrk..krrrk..', '..kgggk..kgggk..', '...kkk....kkk...', '...oyo....oyo...', '..ooyoo..ooyoo..', '...oyo....oyo...', '....o......o....', '................'],
+      piano: ['................', '..........ppp...', '..........p..p..', '..........p.....', '.......ppp......', '.......ppp......', '.kkkkkkkkkkkkkk.', '.kwkkwkkwwkkwkk.', '.kwkkwkkwwkkwkk.', '.kwkkwkkwwkkwkk.', '.kwkkwkkwwkkwkk.', '.kwwkwwkwwkwwkk.', '.kwwkwwkwwkwwkk.', '.kkkkkkkkkkkkkk.', '................', '................'],
+      heart: ['................', '................', '..kkkk....kkkk..', '.krrrrk..krrrrk.', 'krwwrrrkkrrrrrrk', 'krwrrrrrrrrrrrrk', 'krrrrrrrrrrrrrrk', 'krrrrrrrrrrrrrrk', '.krrrrrrrrrrrrk.', '..krrrrrrrrrrk..', '...krrrrrrrrk...', '....krrrrrrk....', '.....krrrrk.....', '......krrk......', '.......kk.......', '................'],
+      key: ['................', '................', '...kkkk.........', '..kyyyyk........', '.kyykkyyk.......', '.kyk..kyk.......', '.kyk..kykkkkkkk.', '.kyk..kyyyyyyyk.', '.kyykkyykkykyyk.', '..kyyyyk..kyk...', '...kkkk...kk....', '................', '................', '................', '................', '................'],
+      block: ['................', '.kkkkkkkkkkkkkk.', '.kbbbbbbbbbbbbk.', '.kbwwbbbbbbbbbk.', '.kbwbbbbbbbbbbk.', '.kbbbkkkkkkbbbk.', '.kbbbkppppkbbbk.', '.kbbbkppppkbbbk.', '.kbbbkppppkbbbk.', '.kbbbkppppkbbbk.', '.kbbbkkkkkkbbbk.', '.kbbbbbbbbbbbbk.', '.kbbbbbbbbbbbbk.', '.kbbbbbbbbbbbbk.', '.kkkkkkkkkkkkkk.', '................'],
+    };
+    const HUES = ['#8b7cff', '#4cc9f0', '#4ee3a8', '#ffc247', '#ff7a9c'];
 
     function el(tag, className, text) {
       const node = document.createElement(tag);
@@ -270,115 +196,160 @@
       if (text !== undefined) node.textContent = String(text);
       return node;
     }
+    function hash(s) {
+      let h = 0;
+      for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+      return h;
+    }
+    function icon(rows) {
+      const canvas = el('canvas');
+      canvas.width = canvas.height = 16;
+      canvas.setAttribute('aria-hidden', 'true');
+      const g = canvas.getContext('2d');
+      rows.forEach((row, y) => [...row].forEach((c, x) => {
+        if (!PALETTE[c]) return;
+        g.fillStyle = PALETTE[c];
+        g.fillRect(x, y, 1, 1);
+      }));
+      return canvas;
+    }
+    // Picks an icon from what the plugin is about; anything new still gets one.
+    function iconFor(p) {
+      const words = [p.id, ...(p.tags || [])].join(' ').toLowerCase();
+      if (/piano|music|audio|synth/.test(words)) return ICONS.piano;
+      if (/jetpack|powerup|wearable/.test(words)) return ICONS.jetpack;
+      const rest = [ICONS.block, ICONS.key, ICONS.heart];
+      return rest[hash(p.id) % rest.length];
+    }
+    const hueFor = (p) => (/piano|audio/.test(p.id) ? HUES[1] : HUES[hash(p.id) % HUES.length]);
+    const isHttps = (v) => { try { return new URL(v).protocol === 'https:'; } catch { return false; } };
+    const hasSha = (p) => typeof p.sha256 === 'string' && /^[a-f0-9]{64}$/i.test(p.sha256);
 
-    let allPlugins = [];
-
-    function render(list) {
-      grid.replaceChildren();
-      countEl.textContent = `${list.length} plugin${list.length === 1 ? '' : 's'}`;
-      if (list.length === 0) {
-        grid.appendChild(el('div', 'empty', 'No plugins match your search.'));
-        return;
-      }
-
-      for (const p of list) {
-        const card = el('article', 'card');
-        const top = el('div');
-
-        const head = el('div', 'card-head');
-        const titleWrap = el('div');
-        titleWrap.appendChild(el('h3', 'card-title', p.name || p.id));
-        titleWrap.appendChild(el('div', 'card-author', `By ${p.author || 'Unknown'} · id: ${p.id}`));
-        head.appendChild(titleWrap);
-        head.appendChild(el('span', 'card-ver', `v${p.version || '0.0.0'}`));
-        top.appendChild(head);
-
-        const desc = el('p', 'card-desc', p.description || '');
-        desc.style.marginTop = '10px';
-        top.appendChild(desc);
-
-        const pills = el('div', 'pills');
-        pills.style.marginTop = '12px';
-
-        const perms = Array.isArray(p.permissions) ? p.permissions : null;
-        if (perms && perms.length === 0) {
-          pills.appendChild(el('span', 'pill safe', 'No elevated permissions'));
-        } else if (perms && perms.length > 0) {
-          pills.appendChild(el('span', 'pill warn', `Permissions: ${perms.join(', ')}`));
-        } else {
-          pills.appendChild(el('span', 'pill warn', 'Legacy permissions'));
-        }
-
-        if (typeof p.sha256 === 'string' && /^[a-f0-9]{64}$/i.test(p.sha256)) {
-          pills.appendChild(el('span', 'pill verified', 'SHA-256 Verified'));
-        }
-
-        if (Array.isArray(p.capabilities)) {
-          for (const cap of p.capabilities) {
-            pills.appendChild(el('span', 'pill', cap));
-          }
-        }
-        top.appendChild(pills);
-
-        if (typeof p.sha256 === 'string' && /^[a-f0-9]{64}$/i.test(p.sha256)) {
-          const sha = el('div', 'sha-box', `SHA-256: ${p.sha256}`);
-          sha.style.marginTop = '12px';
-          top.appendChild(sha);
-        }
-
-        card.appendChild(top);
-
-        const actions = el('div', 'card-actions');
-        if (isSafeHttpsUrl(p.downloadUrl)) {
-          const dl = el('a', 'btn primary', 'Download .zip');
-          dl.href = p.downloadUrl;
-          dl.setAttribute('download', '');
-          dl.rel = 'noopener noreferrer';
-          actions.appendChild(dl);
-        }
-        if (typeof p.sha256 === 'string' && /^[a-f0-9]{64}$/i.test(p.sha256)) {
-          const copySha = el('button', 'btn', 'Copy SHA-256');
-          copySha.type = 'button';
-          copySha.addEventListener('click', async () => {
-            try {
-              await navigator.clipboard.writeText(p.sha256);
-              copySha.textContent = 'Copied!';
-              setTimeout(() => (copySha.textContent = 'Copy SHA-256'), 1500);
-            } catch {}
-          });
-          actions.appendChild(copySha);
-        }
-        card.appendChild(actions);
-        grid.appendChild(card);
-      }
+    function copyButton(button, text) {
+      const label = button.textContent;
+      button.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(text); button.textContent = 'Copied!'; }
+        catch { button.textContent = 'Copy failed'; }
+        setTimeout(() => (button.textContent = label), 1500);
+      });
+    }
+    function pills(p) {
+      const box = el('div', 'pills');
+      const perms = Array.isArray(p.permissions) ? p.permissions : null;
+      if (perms && !perms.length) box.append(el('span', 'pill safe', 'No extra permissions'));
+      else box.append(el('span', 'pill warn', perms ? 'Needs: ' + perms.join(', ') : 'Permissions not declared'));
+      for (const tag of (p.tags || []).slice(0, 4)) box.append(el('span', 'pill', tag));
+      return box;
+    }
+    function downloadLink(p) {
+      if (!isHttps(p.downloadUrl)) return null;
+      const a = el('a', 'btn primary', 'Download .zip');
+      a.href = p.downloadUrl;
+      a.setAttribute('download', '');
+      a.rel = 'noopener noreferrer';
+      return a;
+    }
+    function art(p) {
+      const box = el('div', 'art');
+      box.append(icon(iconFor(p)));
+      if (p.featured) box.append(el('span', 'flag', 'Featured'));
+      return box;
+    }
+    function heading(p, tag) {
+      const box = el('div');
+      box.append(el(tag, '', p.name || p.id), el('div', 'by', `by ${p.author || 'Unknown'} · version ${p.version || '0.0.0'}`));
+      return box;
     }
 
-    searchInput.addEventListener('input', () => {
-      const q = searchInput.value.trim().toLowerCase();
-      if (!q) return render(allPlugins);
-      render(
-        allPlugins.filter((p) => {
-          const hay = [p.id, p.name, p.description, p.author, ...(p.tags || []), ...(p.capabilities || [])]
-            .join(' ')
-            .toLowerCase();
-          return hay.includes(q);
-        })
-      );
-    });
+    const dialog = document.getElementById('details');
+    function showDetails(p) {
+      dialog.replaceChildren();
+      dialog.style.setProperty('--hue', hueFor(p));
+      const close = el('button', 'btn close', 'Close');
+      close.type = 'button';
+      close.addEventListener('click', () => dialog.close());
+      const body = el('div', 'body');
+      const title = heading(p, 'h3');
+      title.firstChild.id = 'detailsTitle';
+      body.append(title, el('p', '', p.description || ''), pills(p));
+      if (Array.isArray(p.capabilities)) body.append(el('h4', '', 'Adds to the studio'), el('p', '', p.capabilities.join(', ')));
+      body.append(el('h4', '', 'Plugin id'), el('p', '', p.id));
+      const row = el('div', 'row');
+      const dl = downloadLink(p);
+      if (dl) row.append(dl);
+      if (hasSha(p)) {
+        body.append(el('h4', '', 'SHA-256 checksum'), el('div', 'sha', p.sha256));
+        const copy = el('button', 'btn', 'Copy checksum');
+        copy.type = 'button';
+        copyButton(copy, p.sha256);
+        row.append(copy);
+      }
+      body.append(row);
+      dialog.append(art(p), close, body);
+      dialog.showModal();
+    }
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+    let plugins = [];
+    let filter = 'all';
+    const grid = document.getElementById('grid');
+    const search = document.getElementById('search');
+    const chips = document.getElementById('chips');
+    const count = el('span', 'count');
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const list = plugins
+        .filter((p) => filter === 'all' || (p.capabilities || []).includes(filter))
+        .filter((p) => !q || [p.id, p.name, p.description, p.author, ...(p.tags || []), ...(p.capabilities || [])].join(' ').toLowerCase().includes(q))
+        .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+      count.textContent = `${list.length} of ${plugins.length}`;
+      grid.replaceChildren();
+      if (!list.length) return grid.append(el('div', 'empty', 'No plugins match. Try another word, or pick All.'));
+      for (const p of list) {
+        const card = el('article', 'card');
+        card.style.setProperty('--hue', hueFor(p));
+        const body = el('div', 'body');
+        const row = el('div', 'row');
+        const dl = downloadLink(p);
+        if (dl) row.append(dl);
+        const more = el('button', 'btn', 'Details');
+        more.type = 'button';
+        more.setAttribute('aria-label', `Details of ${p.name || p.id}`);
+        more.addEventListener('click', () => showDetails(p));
+        row.append(more);
+        body.append(heading(p, 'h3'), el('p', 'desc', p.description || ''), pills(p), row);
+        card.append(art(p), body);
+        grid.append(card);
+      }
+    }
+    function buildChips() {
+      const kinds = ['all', ...new Set(plugins.flatMap((p) => p.capabilities || []))];
+      chips.replaceChildren(...kinds.map((kind) => {
+        const chip = el('button', 'chip', kind);
+        chip.type = 'button';
+        chip.setAttribute('aria-pressed', String(kind === filter));
+        chip.addEventListener('click', () => {
+          filter = kind;
+          for (const c of chips.querySelectorAll('.chip')) c.setAttribute('aria-pressed', String(c === chip));
+          render();
+        });
+        return chip;
+      }), count);
+    }
+
+    document.getElementById('stage').append(...[ICONS.jetpack, ICONS.piano, ICONS.key, ICONS.heart].map(icon));
+    copyButton(document.getElementById('copyRegistry'), document.getElementById('registryUrl').textContent);
+    search.addEventListener('input', render);
 
     fetch('./registry.json', { headers: { Accept: 'application/json' } })
-      .then((r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.json();
-      })
+      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
       .then((data) => {
-        allPlugins = Array.isArray(data) ? data : Array.isArray(data?.plugins) ? data.plugins : [];
-        render(allPlugins);
+        plugins = Array.isArray(data) ? data : data.plugins || [];
+        buildChips();
+        render();
       })
-      .catch((err) => {
-        countEl.textContent = 'Error';
-        grid.appendChild(el('div', 'empty', `Failed to load registry.json: ${err.message}`));
-      });
+      .catch((err) => grid.replaceChildren(el('div', 'empty', `Could not load the plugin list: ${err.message}`)));
   </script>
 </body>
 </html>
