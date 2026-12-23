@@ -182,6 +182,7 @@
     // Original 16x16 pixel icons, drawn on canvas so the page needs no image files.
     const PALETTE = { k: '#12152a', w: '#f4f6ff', g: '#8d97b8', d: '#4a5275', r: '#ff5d73', o: '#ff9f43', y: '#ffd95a', m: '#4ee3a8', b: '#4cc9f0', p: '#8b7cff' };
     const ICONS = {
+      glove: ['................', '.....kkkkkk.....', '...kkrrrrrrkk...', '..krwwrrrrrrrk..', '.krwrrrrrrrrrrk.', '.krrrrrrrkkrrrk.', '.krrrrrrkrrkrrk.', '.krrrrrrrkrrrrk.', '..krrrrrrkrrrk..', '...krrrrrrrrk...', '....kkkkkkkk....', '....kwwwwwwk....', '....kyyyyyyk....', '....kwwwwwwk....', '....kkkkkkkk....', '................'],
       jetpack: ['................', '.....kkkkkk.....', '....kwwggggk....', '...kkkkkkkkkk...', '..krrwk..krrwk..', '..krrrk..krrrk..', '..krrrkggkrrrk..', '..krrrkggkrrrk..', '..krrrk..krrrk..', '..kgggk..kgggk..', '...kkk....kkk...', '...oyo....oyo...', '..ooyoo..ooyoo..', '...oyo....oyo...', '....o......o....', '................'],
       piano: ['................', '..........ppp...', '..........p..p..', '..........p.....', '.......ppp......', '.......ppp......', '.kkkkkkkkkkkkkk.', '.kwkkwkkwwkkwkk.', '.kwkkwkkwwkkwkk.', '.kwkkwkkwwkkwkk.', '.kwkkwkkwwkkwkk.', '.kwwkwwkwwkwwkk.', '.kwwkwwkwwkwwkk.', '.kkkkkkkkkkkkkk.', '................', '................'],
       heart: ['................', '................', '..kkkk....kkkk..', '.krrrrk..krrrrk.', 'krwwrrrkkrrrrrrk', 'krwrrrrrrrrrrrrk', 'krrrrrrrrrrrrrrk', 'krrrrrrrrrrrrrrk', '.krrrrrrrrrrrrk.', '..krrrrrrrrrrk..', '...krrrrrrrrk...', '....krrrrrrk....', '.....krrrrk.....', '......krrk......', '.......kk.......', '................'],
@@ -216,6 +217,7 @@
     // Picks an icon from what the plugin is about; anything new still gets one.
     function iconFor(p) {
       const words = [p.id, ...(p.tags || [])].join(' ').toLowerCase();
+      if (/fighting|fighter/.test(words)) return ICONS.glove;
       if (/piano|music|audio|synth/.test(words)) return ICONS.piano;
       if (/jetpack|powerup|wearable/.test(words)) return ICONS.jetpack;
       const rest = [ICONS.block, ICONS.key, ICONS.heart];
@@ -338,7 +340,7 @@
       }), count);
     }
 
-    document.getElementById('stage').append(...[ICONS.jetpack, ICONS.piano, ICONS.key, ICONS.heart].map(icon));
+    document.getElementById('stage').append(...[ICONS.glove, ICONS.jetpack, ICONS.piano, ICONS.heart].map(icon));
     copyButton(document.getElementById('copyRegistry'), document.getElementById('registryUrl').textContent);
     search.addEventListener('input', render);
 

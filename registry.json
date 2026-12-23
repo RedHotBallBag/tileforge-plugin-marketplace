@@ -1,5 +1,31 @@
 [
   {
+    "id": "fighter-2d",
+    "name": "2D Fighter Genre",
+    "version": "1.0.0",
+    "description": "Adds a whole new genre: one-on-one 2D fighting with big pixel fighters, lives, health and energy, special and super moves, play against the computer or a friend, a background maker, and AI game building. Needs a TileForge Studio version with plugin genres.",
+    "author": "TileForge Team",
+    "capabilities": [
+      "panel",
+      "playtest"
+    ],
+    "repoUrl": "https://github.com/RedHotBallBag/tileforge-plugin-marketplace",
+    "homepage": "https://redhotballbag.github.io/tileforge-plugin-marketplace/",
+    "downloadUrl": "https://redhotballbag.github.io/tileforge-plugin-marketplace/downloads/fighter-2d-1.0.0.zip",
+    "sha256": "d42999496da3ec71c3ae461bb515481fc32eba87cc5f88f8c49ead1140d71294",
+    "permissions": [
+      "ai"
+    ],
+    "tags": [
+      "genre",
+      "fighting",
+      "versus",
+      "fighter",
+      "ai"
+    ],
+    "featured": true
+  },
+  {
     "id": "platformer-powerups",
     "name": "Platformer Powerups & Wearables",
     "version": "1.0.0",
